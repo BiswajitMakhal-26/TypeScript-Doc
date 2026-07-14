@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes & OOP - TS Docs</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h2 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: #fff; margin: 20px 0 10px 0; font-size: 1.1rem; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html">1. Intro & Setup</a></li>
+            <li><a href="page2.html">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html">6. Union & Intersection</a></li>
+            <li><a href="page7.html">7. Generics</a></li>
+            <li><a href="page8.html" class="active">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>8. Classes & OOP in TypeScript</h1>
+            <p>Object-Oriented Programming (OOP) code-ke organized ar reusable korte sahajyo kore. TypeScript-e class toiri korar somoy amra exact rules set kore dite pari je kon data baire theke dekha jabe ar konta jabe na.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>1. Basic Class & Constructor</h2>
+            <p>TypeScript-e kono property initialize korar aage, tar type class-er shurutei bole dite hoy.</p>
+            
+            <pre>class Database {
+    // Prothom-e type bole dite hobe
+    connectionString: string;
+    isConnected: boolean;
+
+    // Constructor e data pathabo
+    constructor(dbUrl: string) {
+        this.connectionString = dbUrl;
+        this.isConnected = false;
+    }
+
+    connect() {
+        this.isConnected = true;
+        console.log(`Connected to ${this.connectionString}`);
+    }
+}
+
+const myDb = new Database("mongodb://localhost:27017");
+myDb.connect();</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Access Modifiers (public, private, protected)</h2>
+            <p>Ei feature ta JavaScript-e nei, kintu TypeScript-e security-er jonno darun kaj kore.</p>
+            <ul>
+                <li><strong>public:</strong> (Default) Jekono jayga theke access kora jabe.</li>
+                <li><strong>private:</strong> Sudhu oi class-er bhetor thekei access kora jabe, baire theke noi.</li>
+                <li><strong>protected:</strong> Oi class ar tar sub-class (jara extend koreche) theke access kora jabe.</li>
+            </ul>
+            
+            <pre>class UserAccount {
+    public name: string;
+    private accountBalance: number; // Baire theke dekha jabe na
+
+    constructor(name: string, balance: number) {
+        this.name = name;
+        this.accountBalance = balance;
+    }
+
+    // Balance dekhbe hole ei method call korte hobe
+    public getBalance() {
+        return `Balance is $${this.accountBalance}`;
+    }
+}
+
+const user = new UserAccount("Vishwajit", 5000);
+console.log(user.name); // Kaj korbe
+// console.log(user.accountBalance); // Error: Property 'accountBalance' is private
+console.log(user.getBalance()); // Kaj korbe</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Shorthand Initialization (Pro Tip)</h2>
+            <p>Oporer code ta likhte onek line lagche. TypeScript ekta shortcut dey jekhane <strong>constructor-er parameter-er sathei modifier (public/private) jure dile</strong> automatic property toiri hoye jay.</p>
+            
+            <pre>class Product {
+    // Ekhane alada kore opore likhar dorkar nei
+    constructor(
+        public title: string,
+        private price: number,
+        public readonly id: string // readonly mane pore change kora jabe na
+    ) {}
+
+    showDetails() {
+        console.log(`${this.title} costs ${this.price}`);
+    }
+}
+
+const laptop = new Product("MacBook", 120000, "MAC_01");
+// laptop.id = "MAC_02"; // Error: Cannot assign to 'id' because it is a read-only property.</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Implementing Interfaces</h2>
+            <p>Onek somoy amra chai ekta class obossoi kichu specific rule mene choluk (jemon sokol Payment gateway-er ekta pay() function thaktei hobe). Tokhon amra `implements` use kori.</p>
+            
+            <pre>interface Logger {
+    logError(msg: string): void;
+}
+
+// FileLogger class obossoi Logger interface ke follow korbe
+class FileLogger implements Logger {
+    logError(msg: string) {
+        console.log(`Saving error to file: ${msg}`);
+    }
+}
+
+// Jodi ekhane logError method na thakto, TypeScript error dito
+class CloudLogger implements Logger {
+    logError(msg: string) {
+        console.log(`Sending error to cloud AWS: ${msg}`);
+    }
+}</pre>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Automatic Comment Highlighter (VS Code style comments)
+        document.querySelectorAll('pre').forEach(pre => {
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>

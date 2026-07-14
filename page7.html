@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generics - TS Docs</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h2 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: #fff; margin: 20px 0 10px 0; font-size: 1.1rem; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html">1. Intro & Setup</a></li>
+            <li><a href="page2.html">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html">6. Union & Intersection</a></li>
+            <li><a href="page7.html" class="active">7. Generics</a></li>
+            <li><a href="page8.html">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>7. Generics (The Power of Flexibility)</h1>
+            <p>Generics ashole <strong>"Type-er Variable"</strong> chhara ar kichui noy. Jokhon amra kono function ba interface banai, kintu ekhuni jani na je data-ta `string` hobe naki `number` ba `object`, tokhon amra ekta placeholder diye di (jemon <code>&lt;T&gt;</code>). Pore jokhon code ta use kora hoy, tokhon ashol type ta pass kora hoy.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>1. Generic Functions</h2>
+            <p>Dhoro amader ekta function ache jeta array-er prothom element ta return kore. Jodi amra `any` use kori, tahole output ki asbe tar type checking hobe na. Ekhane Generics kaje ashe.</p>
+            
+            <pre>// Ei &lt;T&gt; (Type parameter) holo ekta empty box. 
+// Function call korar somoy eta fill hobe.
+function getFirstElement&lt;T&gt;(arr: T[]): T {
+    return arr[0];
+}
+
+// Ekhane array ta number er, tai TS auto bujhe nilo T = number
+let firstNum = getFirstElement([10, 20, 30]);
+
+// Ekhane string pass korchi, tai T = string
+let firstStr = getFirstElement(["Apple", "Banana"]);</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Generic Interfaces (API Responses)</h2>
+            <p>Express server theke data pathanor somoy ei pattern ta sobcheye beshi kaje lage. Ekta common response structure thake, kintu tar bhetorer `data` change hoy.</p>
+            
+            <pre>interface ApiResponse&lt;DataT&gt; {
+    status: number;
+    message: string;
+    data: DataT; // Data part ta dynamic
+}
+
+type User = { id: number; name: string };
+type StockItem = { productId: string; quantity: number };
+
+// Jokhon User pathabo:
+const userResponse: ApiResponse&lt;User&gt; = {
+    status: 200,
+    message: "Success",
+    data: { id: 1, name: "Vishwajit" }
+};
+
+// Jokhon Stock er hisab pathabo:
+const stockResponse: ApiResponse&lt;StockItem[]&gt; = {
+    status: 200,
+    message: "Stock Loaded",
+    data: [{ productId: "P123", quantity: 50 }]
+};</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Generic with Promises (Mongoose/Database)</h2>
+            <p>Async operations e kono data aste somoy lage. Promise ki resolve korbe, seta Generics diye bole dewa hoy.</p>
+            
+            <pre>// Database call example
+async function fetchUserById(id: string): Promise&lt;User | null&gt; {
+    // Ekhane await kore database call hobe
+    return { id: 1, name: "Admin" };
+}</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Generic Constraints (`extends`)</h2>
+            <p>Onek somoy amra chai Generics use korte, kintu tar sathe kichu shurto (rules) dite. Jemon "Tumi jekono type dite paro, kintu tar moddhe ekta `.length` property thaktei hobe". Er jonno `extends` keyword kaje lage.</p>
+            
+            <pre>// Ekhane amra bole dicchi je 'T' kemon hobe seta jani na, 
+// kintu tar bhetor jeno ekta id property obossoi thake.
+interface HasId {
+    id: number;
+}
+
+function printId&lt;T extends HasId&gt;(item: T) {
+    console.log("The ID is:", item.id);
+}
+
+// printId({ name: "Testing" }); // Error: id property nei
+
+printId({ id: 101, name: "Laptop", price: 50000 }); // Works fine!</pre>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Automatic Comment Highlighter (VS Code style comments)
+        document.querySelectorAll('pre').forEach(pre => {
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>

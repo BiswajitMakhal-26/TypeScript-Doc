@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Types - TS Docs By Vishwajit</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6; /* TypeScript Blue */
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h2 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: #fff; margin: 20px 0 10px 0; font-size: 1.1rem; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* =========================================
+           Responsive Media Queries (320px to 1200px)
+           ========================================= */
+
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html">1. Intro & Setup</a></li>
+            <li><a href="page2.html" class="active">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html">6. Union & Intersection</a></li>
+            <li><a href="page7.html">7. Generics</a></li>
+            <li><a href="page8.html">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>2. Basic Types & Primitives</h1>
+            <p>TypeScript-e data types explicitly bole dewa jay. Jokhon Mongoose schema toiri kora hoy ba Express routing-e <code>req.body</code> theke data ashe, tokhon ei basic types gulo use korle backend-e vul data dhokar chance ekdum kome jay.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>The Primitives (String, Number, Boolean)</h2>
+            <p>JavaScript-er moton TypeScript-eo main teen dhoroner primitive type thake. Eder syntax khub simple, variable-er por clone (<code>:</code>) diye type bole dite hoy.</p>
+            
+            <h3>String</h3>
+            <pre>let username: string = "Vishwajit";
+// username = 10; // Error: Type 'number' is not assignable to type 'string'.</pre>
+
+            <h3>Number</h3>
+            <pre>let port: number = 8000;
+let price: number = 99.99; // Float ba integer, dutoi number</pre>
+
+            <h3>Boolean</h3>
+            <pre>let isServerRunning: boolean = true;</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>Arrays</h2>
+            <p>Array-er bhitor kon dhoroner data thakbe setao amra type kore dite pari. Eta korar duto niom ache.</p>
+            <pre>// Syntax 1 (Besi use hoy)
+let skills: string[] = ["Node.js", "Express", "MongoDB"];
+let marks: number[] = [85, 90, 95];
+
+// Syntax 2 (Generic Array type)
+let users: Array&lt;string&gt; = ["Admin", "User", "Guest"];</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>Special Types (Any, Unknown, Never)</h2>
+            
+            <h3>1. Any</h3>
+            <p><code>any</code> type mane holo TypeScript-ke bola "Tumi ei variable-er type checking bondho kore dao". Eta use korle TypeScript abr JavaScript-er moton hoye jay. Khub bipod na porle eta use kora uchit na.</p>
+            <pre>let flexibleData: any = "Hello";
+flexibleData = 404; 
+flexibleData = true; // Kono error debe na</pre>
+
+            <h3>2. Unknown</h3>
+            <p><code>unknown</code> hocche <code>any</code> er theke onek safe. Eta kothao theke asha ojana data (jemon api response ba user input) receive korte kaje lage. Kintu <code>unknown</code> data theke kono operation korar age TypeScript tomake force korbe type ta check korte.</p>
+            <pre>let userInput: unknown;
+let userName: string;
+
+userInput = 5;
+userInput = "Admin";
+
+// userName = userInput; // Error! Karon unknown sorasori string-e dewa jay na.
+
+// Sothik niom (Type checking korar por):
+if (typeof userInput === "string") {
+    userName = userInput; // Ebar kono error nei
+}</pre>
+
+            <h3>3. Never</h3>
+            <p><code>never</code> type ta sei sob function-er khetre use hoy jara kokhono kono kichu return kore na. Jemon ekta function jeta sudhu error throw kore ba ekta infinite loop.</p>
+            <pre>function throwError(errorMsg: string): never {
+    throw new Error(errorMsg);
+}
+// Ei function ta run hole code okhan thekei throw hoye jabe, tai kichu return korar sujog nei.</pre>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        document.querySelectorAll('pre').forEach(pre => {
+            // Find anything starting with // and wrap it in a span with a green color
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>

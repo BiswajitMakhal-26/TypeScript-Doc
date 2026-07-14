@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Union & Intersection - TS Docs</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h2 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: #fff; margin: 20px 0 10px 0; font-size: 1.1rem; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html">1. Intro & Setup</a></li>
+            <li><a href="page2.html">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html" class="active">6. Union & Intersection</a></li>
+            <li><a href="page7.html">7. Generics</a></li>
+            <li><a href="page8.html">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>6. Union, Intersection & Type Guards</h1>
+            <p>Jokhon amader data ekadhik dhoroner hote pare, ba koyekti alada data model ke eksathe korte hoy, tokhon ei concept gulo use kora hoy.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>1. Union Types ( `|` )</h2>
+            <p>Union mane holo <strong>"Ei ta ba Oi ta" (OR)</strong>. Jodi kono variable ekadhik type nite pare, tokhon pipe `|` chinho diye seta bole dewa hoy.</p>
+            
+            <pre>// user_id string o hote pare, abar number o hote pare
+let userId: string | number;
+userId = 101;       // No error
+userId = "A-101";   // No error
+// userId = true;   // Error: boolean allow kora nei
+
+// Array te Union er bebohar
+let mixedData: (string | number)[] = ["Vishwajit", 24, "Node.js", 8080];</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Type Guards (Narrowing)</h2>
+            <p>Union type use korar ekta problem holo, TypeScript tomake kono function (jemon `.toUpperCase()`) use korte debe na jotokhon na tumi confirm korcho data ta sotti e ekta string. Ei confirm korar process tai holo Type Guard.</p>
+            
+            <pre>function formatId(id: string | number) {
+    // id.toUpperCase(); // Error: jodi id number hoy tahole to crash korbe!
+
+    // Solution: Type Check (typeof)
+    if (typeof id === "string") {
+        // Ekhane TypeScript jene geche id ekta string
+        return id.toUpperCase();
+    } else {
+        // Ekhane TypeScript jane id number chhara ar kichu hotei pare na
+        return id.toFixed(2);
+    }
+}</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Intersection Types ( `&` )</h2>
+            <p>Intersection mane holo <strong>"Ei tao hobe ar Oi tao hobe" (AND)</strong>. Duto ba tar beshi alada type ke eksathe jure ekta notun boro type bananor jonno `&` use kora hoy. Node.js e database document ar user data eksathe return korar somoy eta darun kaj kore.</p>
+            
+            <pre>type CoreUserDetails = {
+    name: string;
+    email: string;
+};
+
+type DatabaseInfo = {
+    _id: string;
+    createdAt: Date;
+};
+
+// Intersection: Ei notun type e oporer duto type eri sob property thakte hobe
+type FullUserResponse = CoreUserDetails & DatabaseInfo;
+
+const sendUserToClient = (user: FullUserResponse) => {
+    console.log(`Sending data for: ${user.name}`);
+    console.log(`DB ID is: ${user._id}`);
+};
+
+// Jodi kono ekta property baad pore jay, TypeScript error debe
+const validData: FullUserResponse = {
+    name: "Vishwajit",
+    email: "test@gmail.com",
+    _id: "64a7x",
+    createdAt: new Date()
+};</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Literal Types (Specific Values)</h2>
+            <p>Union er ar ekta mojar byabohar holo kono variable-er value ki hobe seta ekdum fix kore dewa (Role Based Access Control e eta khub useful).</p>
+            
+            <pre>// Ekhane variable er value sudhu ei teen-ti string er moddhe ekta hote parbe
+let userRole: "admin" | "editor" | "guest";
+
+userRole = "admin"; // Kaj korbe
+// userRole = "superadmin"; // Error: Type '"superadmin"' is not assignable.
+
+// Function e kaje lagano
+function changeTheme(theme: "dark" | "light" | "system") {
+    console.log(`Theme changed to ${theme}`);
+}</pre>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Automatic Comment Highlighter (VS Code style comments)
+        document.querySelectorAll('pre').forEach(pre => {
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>

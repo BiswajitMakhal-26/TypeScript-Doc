@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaces & Aliases - TS Docs</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h2 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: #fff; margin: 20px 0 10px 0; font-size: 1.1rem; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html">1. Intro & Setup</a></li>
+            <li><a href="page2.html">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html" class="active">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html">6. Union & Intersection</a></li>
+            <li><a href="page7.html">7. Generics</a></li>
+            <li><a href="page8.html">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>5. Type Aliases vs Interfaces</h1>
+            <p>Jokhon kono object-er type onek boro hoye jay, tokhon seta bar bar likhle code nongra hoye jay. Er theke bachar jonno amra sei boro type-ta ke ekta naam dite pari. Etai holo <strong>Type Alias</strong> ar <strong>Interface</strong>-er ashol kaaj.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>1. Type Aliases (`type`)</h2>
+            <p><code>type</code> keyword use kore amra jekono dhoroner data (Object, String, Array) er ekta notun naam ba alias toiri korte pari.</p>
+            
+            <h3>Primitive Type-er Alias</h3>
+            <pre>type StringOrNumber = string | number;
+let userId: StringOrNumber = "user_123";
+userId = 890; // Etao kaj korbe</pre>
+
+            <h3>Object Type-er Alias</h3>
+            <pre>type Point = {
+    x: number;
+    y: number;
+};
+
+// Ebar ei Point type ta jekono jaygay use kora jabe
+function drawCircle(center: Point) {
+    console.log(`Drawing at X: ${center.x}, Y: ${center.y}`);
+}</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Interfaces (`interface`)</h2>
+            <p>Interface-er syntax pray type-er moton, kintu Interface <strong>sudhumatro Object</strong> er structure (ba shape) define korar jonno use kora hoy. Eta primitive data type-er (jemon string ba number) jonno use kora jay na.</p>
+            
+            <pre>interface User {
+    name: string;
+    email: string;
+    isActive: boolean;
+}
+
+const loginUser = (user: User) => {
+    // Database check logic
+    console.log(`Logging in ${user.name}`);
+};</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Extending: Type vs Interface</h2>
+            <p>Khub common ekta requirement holo purono ekta type-er sathe notun kichu property jure (extend) dewa. Duto rasta tei eta kora jay, kintu syntax alada.</p>
+            
+            <h3>Interface ke Extend kora (<code>extends</code> keyword)</h3>
+            <p>Interface extending ta onekta Object Oriented Programming-er class extends-er moton dekhte hoy ar eta porte beshi subidhe hoy.</p>
+            <pre>interface Animal {
+    name: string;
+}
+
+interface Bear extends Animal {
+    honey: boolean;
+}
+
+const myBear: Bear = {
+    name: "Baloo",
+    honey: true
+};</pre>
+
+            <h3>Type ke Extend kora (Intersection <code>&</code>)</h3>
+            <p>Type extend korar jonno <code>&</code> (AND operator) use korte hoy.</p>
+            <pre>type AnimalType = {
+    name: string;
+}
+
+type BearType = AnimalType & {
+    honey: boolean;
+}
+
+const anotherBear: BearType = {
+    name: "Winnie",
+    honey: true
+};</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Konta kokhon use korbo?</h2>
+            <ul>
+                <li><strong>Rule of Thumb:</strong> Joto din projonto kono problem na asche, <code>interface</code> use kora best practice (karon error message gulo interface theke clean ashe).</li>
+                <li>Jodi tomar multiple type-ke jure ekta complex logic banate hoy (Union ba Intersection), tokhon <code>type</code> use korbe.</li>
+                <li>Mongoose Model ba Express-er Request body type korar somoy <code>interface</code> use kora valo.</li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Automatic Comment Highlighter (VS Code style comments)
+        document.querySelectorAll('pre').forEach(pre => {
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>

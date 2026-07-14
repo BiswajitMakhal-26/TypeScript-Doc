@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Types - TS Docs</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h2 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: #fff; margin: 20px 0 10px 0; font-size: 1.1rem; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html">1. Intro & Setup</a></li>
+            <li><a href="page2.html">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html">6. Union & Intersection</a></li>
+            <li><a href="page7.html">7. Generics</a></li>
+            <li><a href="page8.html">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html" class="active">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>10. Advanced Types & Modules</h1>
+            <p>Etai amader shesh chapter! Ekhane amra kichu advance tools shikhbo jegulo boro project-ke aro stable korte sahajyo kore.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>1. Type Assertions (`as`)</h2>
+            <p>Onek somoy TypeScript-er theke tumi beshi jano je ekta data ki hobe. Jemon dhoro database theke JSON parse korar somoy TS bojhena data-ta ki. Tokhon amra `as` keyword diye TS-ke force kori.</p>
+            
+            <pre>// JSON.parse by default 'any' return kore
+const rawData = '{"name": "Vishwajit", "age": 24}';
+const parsedData = JSON.parse(rawData);
+
+// Ebar amra TS ke bole dicchi je eta ashole ki
+interface User {
+    name: string;
+    age: number;
+}
+
+const myUser = parsedData as User;
+console.log(myUser.name); // TS ebar automatic suggestion debe</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>2. The `keyof` Operator</h2>
+            <p>`keyof` khub e powerful. Eta kono Object ba Interface-er sob gulo **key** (property-er nam) eksathe niye ekta Union Type baniye dey.</p>
+            
+            <pre>interface ServerConfig {
+    port: number;
+    dbUrl: string;
+    environment: string;
+}
+
+// ConfigKeys ashole = "port" | "dbUrl" | "environment"
+type ConfigKeys = keyof ServerConfig;
+
+// Eta khub safe function, ekhane tumi vul key pass korte parbe na
+function getConfigValue(key: ConfigKeys) {
+    console.log(`Fetching ${key}...`);
+}
+
+getConfigValue("port"); // Kaj korbe
+// getConfigValue("password"); // Error: Argument of type '"password"' is not assignable to type 'keyof ServerConfig'.</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Modules (Import / Export)</h2>
+            <p>Project boro hole sob code ek file-e rakha jay na. TS-e ES6 module system (import/export) use kora hoy. Type ba Interface gulokeo file-er baire pathano jay.</p>
+            
+            <pre>// types.ts (Ekta alada file e)
+export interface Employee {
+    id: string;
+    salary: number;
+}
+
+// app.ts (Main file e)
+// 'type' keyword ta use kora valo import korar somoy, TS compile er pore eta soriye dey
+import type { Employee } from './types';
+
+const newHire: Employee = { id: "E01", salary: 30000 };</pre>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Declaration Files (`.d.ts`)</h2>
+            <p>Jokhon amra Express ba Mongoose-er moton puro JavaScript package use kori, tokhon TypeScript tader function gulo bojhe na. Er jonno `DefinitelyTyped` namer ekta community ache jara ei JS package gulor jonno type baniye rekheche.</p>
+            
+            <p>Ei file gulor extension hoy <strong>`.d.ts` (Declaration TypeScript)</strong>. Ei file e kono logic (jemon if/else) thake na, sudhumatro variable ar function er type thake.</p>
+            
+            <pre>// NPM e package install korar niom:
+// npm install express
+// npm install -D @types/express
+
+// Tomar nijer .d.ts file o thakte pare globals er jonno:
+declare namespace Express {
+    export interface Request {
+        // Express er default request object e nijer data guchhiye dewa
+        user?: {
+            id: string;
+            role: string;
+        };
+    }
+}</pre>
+        </div>
+        
+        <div class="content-box">
+            <h2 style="color: #4CAF50;">🎉 Documentation Complete!</h2>
+            <p>Ei 10-ta page jodi tumi bhalo kore prepare koro, tahole Node.js ar Express-er sathe TypeScript use korte tomar kono osubidhe hobe na. Happy Coding!</p>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Automatic Comment Highlighter
+        document.querySelectorAll('pre').forEach(pre => {
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>

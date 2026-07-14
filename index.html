@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript Docs - By Vishwajit</title>
+    <style>
+        /* Base Styling & Dark Theme */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #3178c6; /* TypeScript Blue */
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .content-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 15px; }
+        h3 { color: #fff; margin: 20px 0 10px 0; }
+        p { margin-bottom: 15px; }
+        
+        pre {
+            background-color: #0d0d0d;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            color: #569cd6;
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        /* =========================================
+           Responsive Media Queries (320px to 1200px)
+           ========================================= */
+
+        /* Extra Large Devices */
+        @media (max-width: 1200px) {
+            .main-content { padding: 30px; }
+        }
+
+        /* Large Devices (Tablets/Laptops) */
+        @media (max-width: 992px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; width: calc(100% - 240px); }
+        }
+
+        /* Medium Devices (Tablets) */
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 99;
+                width: 250px;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 60px 20px 20px 20px; /* Space for menu button */
+            }
+        }
+
+        /* Small Devices (Mobile) */
+        @media (max-width: 576px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        /* Extra Small Devices (Minimum 320px support) */
+        @media (max-width: 320px) {
+            .content-box { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+            .sidebar { width: 100%; } /* Full screen menu on very small devices */
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>TS Docs</h2>
+        <ul>
+            <li><a href="index.html" class="active">1. Intro & Setup</a></li>
+            <li><a href="page2.html">2. Basic Types</a></li>
+            <li><a href="page3.html">3. Objects & Enums</a></li>
+            <li><a href="page4.html">4. Functions</a></li>
+            <li><a href="page5.html">5. Interfaces & Aliases</a></li>
+            <li><a href="page6.html">6. Union & Intersection</a></li>
+            <li><a href="page7.html">7. Generics</a></li>
+            <li><a href="page8.html">8. Classes & OOP</a></li>
+            <li><a href="page9.html">9. Utility Types</a></li>
+            <li><a href="page10.html">10. Advanced Types</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-box">
+            <h1>1. Introduction to TypeScript</h1>
+            <p><strong>TypeScript ki?</strong><br>
+            TypeScript holo ashole JavaScript er ekta "Superset". Er mane holo, JavaScript er moddhe ja ja ache sob TypeScript e ache, tar sathe TypeScript nijer kichu extra features add kore (jemon Static Typing). Amra jokhon backend e server banai ba database er model toiri kori, tokhon onno kono data type chole ele code bhenge jete pare. TypeScript code run korar agei (compile time-e) amader bhul dhariye dey.</p>
+            
+            <p><strong>Keno use korbo?</strong><br>
+            JavaScript e kono variable er type fix thake na. Ekta variable e age string rakhle, pore number rakha jay. Eta choto project e thik thakle o, boro production-level application e bhoyonkor bug toiri korte pare. TypeScript e amra age thekei bole dite pari kon variable ba function ki dhoroner data nibe.</p>
+        </div>
+
+        <div class="content-box">
+            <h1>Environment Setup & tsconfig.json</h1>
+            
+            <h3>Step 1: Install TypeScript</h3>
+            <p>TypeScript ke globally install korar jonno amader terminal e ei command ta run korte hobe:</p>
+            <pre>npm install -g typescript</pre>
+
+            <h3>Step 2: Initialize tsconfig.json</h3>
+            <p>Je kono project e TypeScript add korte hole amader ekta configuration file lage. Nicher command ta dile <code>tsconfig.json</code> file toiri hoye jabe:</p>
+            <pre>tsc --init</pre>
+            <p>Ei file tar bhetor onek rules thake. Jemon <code>"target": "es2016"</code> mane holo amader TS code ta compile hoye JavaScript er ES2016 version e convert hobe jate sob environment e run korte pare.</p>
+
+            <h3>Step 3: Compile TypeScript to JavaScript</h3>
+            <p>Browser ba Node.js sorasori TypeScript bujhte pare na. Tai amader <code>.ts</code> file ke <code>.js</code> file e convert (compile) korte hoy. Dhore nao tomari ekta file ache <code>app.ts</code>:</p>
+            <pre>tsc app.ts</pre>
+            <p>Eta automatic ekta <code>app.js</code> file baniye debe jeta amra run korbo.</p>
+            
+            <h3>Step 4: Real-time watching</h3>
+            <p>Bar bar compile na korte chaile watch mode on kore rakhte paro:</p>
+            <pre>tsc --watch app.ts</pre>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        document.querySelectorAll('pre').forEach(pre => {
+            // Find anything starting with // and wrap it in a span with a green color
+            pre.innerHTML = pre.innerHTML.replace(/(\/\/.*)/g, '<span style="color: #6a9955; font-style: italic;">$1</span>');
+        });
+    </script>
+</body>
+</html>
